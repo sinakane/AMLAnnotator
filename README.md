@@ -104,6 +104,24 @@ both AML and B-ALL (vs. `full`'s AML-only, single-cohort L1) — the lower
 accuracy reflects the harder, more heterogeneous task, not a worse model for
 either disease individually.
 
+## Protein prediction
+
+`ProteinPredictor` predicts 69 surface proteins (ADT) from RNA counts. It is independent of the annotation models and needs no download.
+
+```python
+from amlannotator import ProteinPredictor
+
+pp = ProteinPredictor()
+adata = pp.predict(adata, layer="raw_counts")
+
+adata.obsm["predicted_adt"]            # cells x 69 proteins, scale of measured ADT (CLR)
+adata.obsm["predicted_adt_positive"]   # True where the prediction is above the protein's threshold
+```
+
+The model is a ridge regression trained on our paediatric AML CITE-seq cohort (92,951 cells from 31 samples; 3,000 variable genes plus the genes encoding the proteins). Input must be raw counts with gene symbols in `var_names`. `pp.proteins` lists the proteins and `pp.encoding_genes` the gene behind each one.
+
+On held-out patients the median within-sample Spearman correlation with measured ADT is 0.34 (0.24 on the external CITE-seq data of Lasry et al.), and it varies between proteins: CD371 and CD117 are predicted well, CD84 and IL1RAP less so. Use the predictions for fractions of positive cells per population rather than for single cells.
+
 ## Model hosting
 
 Model files are too large for GitHub (the largest single file exceeds
@@ -125,6 +143,7 @@ Full documentation and tutorials at: https://sinakane.github.io/AMLAnnotator
 - scanpy >= 1.9
 - scikit-learn >= 1.0
 - anndata >= 0.8
+- pandas >= 1.3
 - huggingface_hub >= 0.20 (for automatic model download)
 
 ## License
