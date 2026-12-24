@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "amlannotator"
-version = "0.2.0"
+version = "0.3.0"
 description = "Hierarchical annotation of malignant cells, blast groups, and LSC types in paediatric AML and B-ALL single-cell RNA-seq data"
 readme = "README.md"
 license = {text = "MIT"}
@@ -14,6 +14,7 @@ authors = [
 ]
 dependencies = [
     "numpy>=1.21",
+    "pandas>=1.3",
     "scikit-learn>=1.0",
     "anndata>=0.8",
     "scanpy>=1.9",
@@ -37,4 +38,4 @@ Documentation = "https://sinakane.github.io/AMLAnnotator"
 include = ["amlannotator*"]
 
 [tool.setuptools.package-data]
-amlannotator = ["models/*.joblib", "models/*.npy", "models/*.json"]
+amlannotator = ["models/*.joblib", "models/*.npy", "models/*.json", "protein_models/*.npz"]
